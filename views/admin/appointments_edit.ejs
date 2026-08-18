@@ -1,0 +1,233 @@
+<%- include('header.ejs'); %>
+
+<div class="dashboard-main">
+
+<header class="topbar">
+
+<div class="topbar-left">
+
+<button class="sidebar-toggle">
+<i class="fa-solid fa-bars"></i>
+</button>
+
+<div class="topbar-title">
+<h1>Edit Appointment</h1>
+<p>Update appointment details</p>
+</div>
+
+</div>
+
+</header>
+
+
+<main class="dashboard-content">
+
+
+<form action="/admin/appointment_update" method="post">
+
+
+<input type="hidden" name="id" value="<%=data.aid%>">
+
+
+<div class="form-group">
+
+<label class="form-label">
+Patient Name *
+</label>
+
+<input type="text"
+name="patientName"
+class="form-control"
+value="<%=data.patientName%>"
+required>
+
+</div>
+
+
+
+<div class="form-row">
+
+
+<div class="form-group">
+
+<label class="form-label">
+Patient Phone
+</label>
+
+<input type="text"
+name="patientPhone"
+class="form-control"
+value="<%=data.patientPhone%>">
+
+</div>
+
+
+
+<div class="form-group">
+
+<label class="form-label">
+Patient Email
+</label>
+
+<input type="email"
+name="patientEmail"
+class="form-control"
+value="<%=data.patientEmail%>">
+
+</div>
+
+
+</div>
+
+
+
+<div class="form-row">
+
+
+<div class="form-group">
+
+<label class="form-label">
+Department
+</label>
+
+<input type="text"
+name="departmentId"
+class="form-control"
+value="<%=data.departmentId%>">
+
+</div>
+
+
+
+<div class="form-group">
+
+<label class="form-label">
+Doctor
+</label>
+
+<input type="text"
+name="doctorId"
+class="form-control"
+value="<%=data.doctorId%>">
+
+</div>
+
+
+</div>
+
+
+
+<div class="form-row">
+
+
+<div class="form-group">
+
+<label class="form-label">
+Date
+</label>
+
+<input type="date"
+name="date"
+class="form-control"
+value="<%=data.date%>">
+
+</div>
+
+
+
+<div class="form-group">
+
+<label class="form-label">
+Time
+</label>
+
+<input type="text"
+name="time"
+class="form-control"
+value="<%=data.time%>">
+
+</div>
+
+
+</div>
+
+
+
+<div class="form-group">
+
+<label class="form-label">
+Reason For Visit
+</label>
+
+<textarea name="reason"
+class="form-control"
+rows="3"><%=data.reason%></textarea>
+
+</div>
+
+
+
+<div class="form-group">
+
+<label class="form-label">
+Status
+</label>
+
+<select name="status" class="form-control">
+
+
+<option value="Pending" <%=data.status=="Pending"?'selected':''%>>
+Pending
+</option>
+
+
+<option value="Approved" <%=data.status=="Approved"?'selected':''%>>
+Approved
+</option>
+
+
+<option value="Completed" <%=data.status=="Completed"?'selected':''%>>
+Completed
+</option>
+
+
+<option value="Cancelled" <%=data.status=="Cancelled"?'selected':''%>>
+Cancelled
+</option>
+
+
+</select>
+
+</div>
+
+
+
+<div class="modal-footer">
+
+<a href="/admin/appointments" class="btn btn-outline">
+Cancel
+</a>
+
+
+<button type="submit" class="btn btn-primary">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Update Appointment
+
+</button>
+
+
+</div>
+
+
+
+</form>
+
+
+</main>
+
+</div>
+
+
+<%- include('footer.ejs'); %>
