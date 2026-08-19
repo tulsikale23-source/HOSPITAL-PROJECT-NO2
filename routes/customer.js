@@ -25,6 +25,7 @@ router.get('/dashboard',async(req, res) => {
     var sql='select * from customer where p_id=?';
      var data=await exe1(sql,[id]);
   //   res.send(data);
+  var prescription='select * from prescription where p_id=?';
     res.render('customer/dashboard.ejs',{data:data[0]})
 
 })
@@ -33,8 +34,11 @@ router.get('',async(req, res) => {
    var id=1; //req.session.p_id
     var sql='select * from customer where p_id=?';
      var data=await exe1(sql,[id]);
-  //   res.send(data);
-    res.render('customer/dashboard.ejs',{data:data[0]})
+ 
+  var sql2='select  COUNT(*) As record_count from prescription where p_id=?';
+   var prescription=await exe1(sql2,[id]);
+   res.send(prescription);
+   // res.render('customer/dashboard.ejs',{data:data[0]})
 
 })
 
