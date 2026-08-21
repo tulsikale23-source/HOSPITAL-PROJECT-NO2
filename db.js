@@ -2,10 +2,10 @@ var mysql=require('mysql2');
 var util=require('util');
 
 var conn=mysql.createConnection({
-    host:'but7biotv3ndvgkzgdrh-mysql.services.clever-cloud.com',
-    user:'uiizyh0zxgvsntiw',
-    password:'moZDkMGZXgLD7DVf4eyW',
-    database:'but7biotv3ndvgkzgdrh',   
+    host:'btyrt3zga7wqovieoad8-mysql.services.clever-cloud.com-mysql.services.clever-cloud.com',
+    user:'uscyr11knb8n0vpo',
+    password:'kvjkeqeAOjEDVJWHsVIW',
+    database:'btyrt3zga7wqovieoad8',   
 });
 
 var exe=util.promisify(conn.query).bind(conn);
