@@ -37,8 +37,8 @@ router.get('',async(req, res) => {
  
   var sql2='select  COUNT(*) As record_count from prescription where p_id=?';
    var prescription=await exe1(sql2,[id]);
-   res.send(prescription);
-   // res.render('customer/dashboard.ejs',{data:data[0]})
+   //res.send(prescription);
+    res.render('customer/dashboard.ejs',{data:data[0],prescription:prescription[0]});
 
 })
 

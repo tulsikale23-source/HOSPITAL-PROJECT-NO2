@@ -99,24 +99,27 @@
       </div>
     </section>
 
+    
     <!-- Search Section -->
     <section class="section section-sm bg-white">
+      <form action="/doctors1" method="get" >
       <div class="container">
         <div class="search-filter-bar" data-aos="fade-up">
           <div class="search-box">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="search" id="home-doctor-search" placeholder="Search doctor by name..." />
+            <input type="search" name="doctor" id="home-doctor-search" placeholder="Search doctor by name..." />
           </div>
-          <select id="home-dept-filter" class="form-control">
+          <select name="dept_name" id="home-dept-filter" class="form-control">
             <option value="">All Departments</option>
                       <% for(var i=0;i<department.length;i++){ %>
                         <option value="<%=department[i].did%>"><%=department[i].name%></option>
                <% } %>
           </select>
-          <a href="doctors.html" class="btn btn-primary"><i class="fa-solid fa-user-doctor"></i> Search Doctors</a>
-          <a href="services.html" class="btn btn-outline"><i class="fa-solid fa-building"></i> Browse Departments</a>
+          <button class="btn btn-primary"><i class="fa-solid fa-user-doctor"></i> Search Doctors</button>
+          <a href="/departments" type="button" class="btn btn-outline"><i class="fa-solid fa-building"></i> Browse Departments</a>
         </div>
       </div>
+      </form>
     </section>
 
     <!-- Departments -->

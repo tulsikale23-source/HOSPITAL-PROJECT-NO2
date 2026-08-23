@@ -39,6 +39,17 @@ router.get('/doctors',async (req, res) => {
     res.render('doctors.ejs',{department:department,doctor:doctor})
 })
 
+router.get('/doctors1',async(req,res)=>{
+    var doctor=req.query.doctor;
+     var dept_name=req.query.dept_name;
+     var sql=`SELECT * FROM doctor WHERE doc_name LIKE '%${doctor}%' AND doc_departmentid=${dept_name}`;
+     var doctor1=await exe1(sql);
+    // res.send(doctor1);
+     var sql='select * from department';
+    var department=await exe1(sql);
+     res.render('doctors.ejs',{department:department,doctor:doctor1})
+})
+
 router.get('/doctor-details/:id', async(req, res) => {
     var doc_id = req.params.id;
     var sql = 'select * from doctor where doc_id=?';

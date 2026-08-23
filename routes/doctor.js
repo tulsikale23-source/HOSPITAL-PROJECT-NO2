@@ -11,6 +11,21 @@ router.use(session({
     resave: false,
     saveUninitialized: true
 }));
+router.use(async(req,res,next)=>{
+      var id=1//req.session.doc_id
+     var sql='select * from doctor where doc_id=?';
+     var data=await exe1(sql,[id]);
+      var user={
+      name:data[0].doc_name,
+      photo:data[0].doc_image,
+      };
+    // res.send(data);
+     
+      res.locals.headerData=user;
+      next();
+    
+})
+
 router.use(fileUpload());
 function login_check(req,res,next){
     if(req.session.doc_id){
@@ -22,16 +37,18 @@ function login_check(req,res,next){
 }
 
 router.get('',async(req, res) => {
-     var id=2//req.session.doc_id
+     var id=req.session.doc_id
      var sql='select * from doctor where doc_id=?';
      var data=await exe1(sql,[id]);
-    // res.send(data);
-        console.log(data);
-      res.render('doctor/dashboard.ejs',{data:data[0]});
+
+     var sql2='select COUNT(*)  as record from book_appointment where app_dr_name=?';
+     var book_appointment=await exe1(sql2,[id]);
+    // res.send(book_appointment);  
+      res.render('doctor/dashboard.ejs',{data:data[0],book_appointment:book_appointment[0]});
 })
 
 router.get('/appointments', async(req, res) => {
-      var id=2//req.session.doc_id
+      var id=req.session.doc_id
       var sql2='SELECT a. *, c.* FROM book_appointment AS a INNER JOIN customer AS c ON a.customer_id= c.p_id where a.app_dr_name=? and status="pending"';
       var pending=await exe1(sql2,[id]);
 
@@ -76,7 +93,7 @@ router.get('/app_complete/:id', async(req, res) => {
 })
 
 router.get('/profile', async(req, res) => {
-      var id=2//req.session.doc_id
+      var id=req.session.doc_id
      var sql='select * from doctor where doc_id=?';
      var data=await exe1(sql,[id]);
      var sql3='select * from doctor_moredetails where doc_id=?';
@@ -89,7 +106,7 @@ router.get('/profile', async(req, res) => {
 
 router.post('/profile_save',async(req,res)=>{
     // res.send(req.body);
-      var id=2//req.session.doc_id
+      var id=req.session.doc_id
       var {doc_name,doc_phone,doc_specialty,doc_departmentid,doc_gender}=req.body;
       
       var {doc_address,doc_desc,doc_language,doc_timetableday,doc_timetabletime}=req.body;
@@ -123,7 +140,7 @@ router.get('/schedule', (req, res) => {
 
 
 router.get('/prescription', async(req, res) => {
-      var id=2//req.session.doc_id
+      var id=req.session.doc_id
       var  sql='select * from customer';
       var data=await exe1(sql);
 
@@ -135,7 +152,7 @@ router.get('/prescription', async(req, res) => {
 
 router.post('/prescription_save',async(req,res)=>{
     //  res.send(req.body);
-      var id=2//req.session.doc_id
+      var id=req.session.doc_id
       var {p_id,pre_date,pre_diagnosis,medicine,dosage,frequency,duration,advice}=req.body;
       var sql='insert into prescription(p_id,dr_id,pre_date,pre_diagnosis,advice)values(?,?,?,?,?)';
       var data=await exe1(sql,[p_id,id,pre_date,pre_diagnosis,advice]);
@@ -150,7 +167,7 @@ router.post('/prescription_save',async(req,res)=>{
 })
 
 router.get('/prescription_view/:id/:p_id',async(req,res)=>{
-       var id=2 //req.session.doc_id
+       var id=req.session.doc_id
       var preid=req.params.id;
       var p_id=req.params.p_id;
 
@@ -166,7 +183,7 @@ router.get('/prescription_view/:id/:p_id',async(req,res)=>{
 
 
 router.get('/treatment', async(req, res) => {
-      var id=2 //req.session.doc_id
+      var id=req.session.doc_id
       var sql1='SELECT c.*, ct.* FROM  customer c  INNER JOIN customer_treatment ct ON c.p_id = ct.treatment_p_id WHERE ct.doc_id = ? ORDER BY ct.treatment_id DESC LIMIT 5';
     var data2=await exe1(sql1,[id]);
    // res.send(data2);
@@ -177,7 +194,7 @@ router.get('/treatment', async(req, res) => {
 
 router.post('/treatment_save',async(req,res)=>{
      // res.send(req.body);
-      var id=2//req.session.doc_id
+      var id=req.session.doc_id
       var {treatment_p_id,treatment_disease,treatment_diagnosis,treatment_notes,treatment_medicines,treatment_nextvisit}=req.body;
       var sql='insert into customer_treatment (treatment_p_id,treatment_disease,treatment_diagnosis,treatment_notes,treatment_medicines,treatment_nextvisit,doc_id)values(?,?,?,?,?,?,?)';
       var data=await exe1(sql,[treatment_p_id,treatment_disease,treatment_diagnosis,treatment_notes,treatment_medicines,treatment_nextvisit,id]);

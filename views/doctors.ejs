@@ -1,7 +1,6 @@
 <%- include('header.ejs'); %>
 
 
-  
     <section class="page-banner">
       <div class="container">
         <h1>Find a Doctor</h1>
@@ -12,22 +11,22 @@
         </div>
       </div>
     </section>
-
-    <section class="section">
+ <section class="section">
       <div class="container">
         <!-- Filters -->
+         <form action="/doctors1" method="get" >
         <div class="search-filters" data-aos="fade-up">
           <div class="filters-row">
             <div class="filter-group">
               <label for="doctor-search">Search by Name or Specialty</label>
               <div class="search-box">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="search" id="doctor-search" data-doctor-search placeholder="e.g. Dr. Mitchell, Cardiologist..." />
+                <input type="search" name="doctor" id="doctor-search" data-doctor-search placeholder="e.g. Dr. Mitchell, Cardiologist..." />
               </div>
             </div>
             <div class="filter-group">
               <label for="doctor-dept-filter">Department</label>
-              <select id="doctor-dept-filter" class="form-control" data-doctor-dept-filter>
+              <select name="dept_name" id="doctor-dept-filter" class="form-control" data-doctor-dept-filter>
                 <option value="">All Departments</option>
                 <option value="">All Departments</option>
                       <% for(var i=0;i<department.length;i++){ %>
@@ -36,11 +35,12 @@
               </select>
             </div>
             <div class="filter-actions">
-              <button type="button" class="btn btn-outline" data-filter-reset><i class="fa-solid fa-rotate-left"></i> Reset</button>
+              <button type="submit" class="btn btn-outline" data-filter-reset><i class="fa-solid fa-rotate-left"></i>search</button>
             </div>
           </div>
         </div>
        </div>
+       
     </section>
 
     <section class="section">
